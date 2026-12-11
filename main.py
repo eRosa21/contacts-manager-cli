@@ -10,7 +10,7 @@ def ver_contato(contatos):
         return
     
     for indice, contato in enumerate(contatos, start = 1):
-        favorito = "★" if contato["favorito"] else " "
+        favorito = "[FAVORITO]" if contato["favorito"] else ""
         nome_contato = contato["nome"]
         numero_contato = contato ["numero"]
         email_contato = contato ["email"]
@@ -19,8 +19,8 @@ def ver_contato(contatos):
 def editar_contato(contatos, indice_contato):
     indice = indice_contato - 1
 
-    if indice < 0 and indice >= len(contatos):
-        print("Numero inválido")
+    if indice < 0 or indice >= len(contatos):
+        print("Índice inválido.")
         return
     else:
         novo_nome = input("Digite o novo nome do contato: ")
@@ -51,7 +51,7 @@ def ver_contato_favorito(contatos):
     for indice, contato in favoritos:
         print(
             f"{indice}. {contato['nome']} - {contato['numero']} "
-            f"- {contato['email']} ★"
+            f"- {contato['email']} [FAVORITO]"
         )
 
 def add_contato_favorito(contatos,indice_contato):
@@ -69,14 +69,16 @@ def add_contato_favorito(contatos,indice_contato):
 
     return
 
-# def deletar_contato(contatos, indice_contato):
-#      for contatos in contatos.copy():
-#         if tarefa["completada"]:
-#             lista_tarefas.remove(tarefa)
+def deletar_contato(contatos, indice_contato):
+    indice = indice_contato - 1
 
-    # print("Tarefas completadas foram deletadas. Nova lista de tarefas:")
-    # ver_tarefas(lista_tarefas)
-    # return
+    if indice < 0 or indice >= len(contatos):
+        print("Índice inválido.")
+        return
+
+    contato_removido = contatos.pop(indice)
+    print(f"Contato '{contato_removido['nome']}' deletado.")
+    return
 
 contatos = []
 
@@ -107,7 +109,13 @@ while True:
             indice_contato = int(input("Informe o indice do contato a ser atualizado: "))
             editar_contato(contatos, indice_contato)
 
-    #elif escolha == "3":
+    elif escolha == "3":
+        if not contatos:
+            print("Sem contatos para deletar")
+        else:
+            ver_contato(contatos)
+            indice_contato = int(input("Informe o indice do contato a ser deletado: "))
+            deletar_contato(contatos, indice_contato)
         
     elif escolha == "4":
         if not contatos:
