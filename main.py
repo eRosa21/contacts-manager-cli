@@ -2,6 +2,7 @@ def add_contato(contatos,nome, numero, email, favorito):
     contato = {"nome": nome, "numero": numero, "email": email, "favorito": False}
     contatos.append(contato)
     return
+
 def ver_contato(contatos):
 
     if not contatos:
@@ -14,6 +15,7 @@ def ver_contato(contatos):
         numero_contato = contato ["numero"]
         email_contato = contato ["email"]
         print(f"{indice}. {nome_contato} - {numero_contato} - {email_contato} {favorito}")
+
 def editar_contato(contatos, indice_contato):
     indice = indice_contato - 1
 
@@ -52,6 +54,26 @@ def ver_contato_favorito(contatos):
             f"- {contato['email']} ★"
         )
 
+def add_contato_favorito(contatos,indice_contato):
+    indice = indice_contato - 1 
+    if indice < 0 or indice >= len(contatos):
+        print("Índice inválido.")
+        return
+
+    contatos[indice]["favorito"] = True
+    print(f"Contato adicionado aos favoritos")
+
+    return
+
+# def deletar_contato(contatos, indice_contato):
+#      for contatos in contatos.copy():
+#         if tarefa["completada"]:
+#             lista_tarefas.remove(tarefa)
+
+    # print("Tarefas completadas foram deletadas. Nova lista de tarefas:")
+    # ver_tarefas(lista_tarefas)
+    # return
+
 contatos = []
 
 while True:
@@ -64,7 +86,6 @@ while True:
     print("5 - Ver lista de contatos")
     print("6 - Ver contatos favoritos")
     print("7 - Sair")
-
     escolha = input("Escolha a opção desejada: ")
 
     if escolha == "1":
@@ -79,26 +100,29 @@ while True:
             print("Sem contatos para editar")
         else:
             ver_contato(contatos)
-            print("atualizado")
             indice_contato = int(input("Informe o indice do contato a ser atualizado: "))
             editar_contato(contatos, indice_contato)
 
-    elif escolha == "3":
-        a
+    #elif escolha == "3":
+        
     elif escolha == "4":
-        a        
+        if not contatos:
+            print("Sem contatos na agenda")
+        else:
+            ver_contato(contatos)
+            indice_contato = int(input("Insira o indice do contato que será favoritado: "))
+            add_contato_favorito(contatos, indice_contato)
 
     elif escolha == "5":
-
+        print("\nLISTA DE CONTATOS")
         ver_contato(contatos)
 
     elif escolha == "6":
-
+        print("\nLISTA DE CONTATOS FAVORITOS")
         ver_contato_favorito(contatos)
 
     elif escolha == "7":
         break
-
-#print("contatos",contatos)    
+    
 print("Menu Finalizado")
 
