@@ -9,18 +9,48 @@ def ver_contato(contatos):
         return
     
     for indice, contato in enumerate(contatos, start = 1):
+        favorito = "★" if contato["favorito"] else " "
         nome_contato = contato["nome"]
         numero_contato = contato ["numero"]
         email_contato = contato ["email"]
-        print(f"{indice}. [{nome_contato}] - {numero_contato} - {email_contato}")
+        print(f"{indice}. {nome_contato} - {numero_contato} - {email_contato} {favorito}")
+def editar_contato(contatos, indice_contato):
+    indice = indice_contato - 1
 
-# def editar_contato(contatos, nome, numero, email, favorito):
-#     ver_contato(contatos)
+    if indice < 0 and indice >= len(contatos):
+        print("Numero inválido")
+        return
+    else:
+        novo_nome = input("Digite o novo nome do contato: ")
+        novo_numero = int(input("Digite o novo numero do contato: "))
+        novo_email = input("Digite o novo email do contato: ")
 
-    
+        contatos[indice]["nome"] = novo_nome
+        contatos[indice]["numero"] = novo_numero
+        contatos[indice]["email"] = novo_email
 
-#     return 
+        print("Contato atualizado")
 
+def ver_contato_favorito(contatos):
+    if not contatos:
+        print("Você não tem nenhum contato salvo.")
+        return
+
+    favoritos = [
+        (indice, contato)
+        for indice, contato in enumerate(contatos, start=1)
+        if contato["favorito"]
+    ]
+
+    if not favoritos:
+        print("Você ainda não tem nenhum contato favorito.")
+        return
+
+    for indice, contato in favoritos:
+        print(
+            f"{indice}. {contato['nome']} - {contato['numero']} "
+            f"- {contato['email']} ★"
+        )
 
 contatos = []
 
@@ -32,7 +62,8 @@ while True:
     print("3 - Deletar contato")
     print("4 - Adicionar contato aos favoritos")
     print("5 - Ver lista de contatos")
-    print("6 - Sair")
+    print("6 - Ver contatos favoritos")
+    print("7 - Sair")
 
     escolha = input("Escolha a opção desejada: ")
 
@@ -44,16 +75,28 @@ while True:
         add_contato(contatos,nome,numero, email, favorito)
 
     elif escolha == "2":
-        ver_contato(contatos)
+        if not contatos:
+            print("Sem contatos para editar")
+        else:
+            ver_contato(contatos)
+            print("atualizado")
+            indice_contato = int(input("Informe o indice do contato a ser atualizado: "))
+            editar_contato(contatos, indice_contato)
 
-        # editar_contato(contatos, nome, numero, email, favorito)
+    elif escolha == "3":
+        a
+    elif escolha == "4":
+        a        
 
     elif escolha == "5":
 
         ver_contato(contatos)
 
-
     elif escolha == "6":
+
+        ver_contato_favorito(contatos)
+
+    elif escolha == "7":
         break
 
 #print("contatos",contatos)    
