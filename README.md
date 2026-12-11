@@ -23,8 +23,7 @@ Aplicação de linha de comando (CLI) desenvolvida em Python puro para o gerenci
 
 1. **Clone o repositório:**
    ```bash
-   git clone https://github.com
-   cd py-contact-book
+   git clone https://github.com/eRosa21/contacts-manager-cli
    ```
 
 2. **Execute a aplicação:**
