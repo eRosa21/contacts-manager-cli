@@ -60,8 +60,12 @@ def add_contato_favorito(contatos,indice_contato):
         print("Índice inválido.")
         return
 
-    contatos[indice]["favorito"] = True
-    print(f"Contato adicionado aos favoritos")
+    contatos[indice]["favorito"] = not contatos[indice]["favorito"]
+
+    if contatos[indice]["favorito"]:
+        print("Contato adicionado aos favoritos")
+    else:
+        print("Contato removido dos favoritos")
 
     return
 
@@ -82,7 +86,7 @@ while True:
     print("1 - Adicionar novo contato")
     print("2 - Editar contato")
     print("3 - Deletar contato")
-    print("4 - Adicionar contato aos favoritos")
+    print("4 - Favoritar/desfavoritar contato")
     print("5 - Ver lista de contatos")
     print("6 - Ver contatos favoritos")
     print("7 - Sair")
@@ -110,7 +114,7 @@ while True:
             print("Sem contatos na agenda")
         else:
             ver_contato(contatos)
-            indice_contato = int(input("Insira o indice do contato que será favoritado: "))
+            indice_contato = int(input("Insira o indice do contato que será favoritado/desfavoritado: "))
             add_contato_favorito(contatos, indice_contato)
 
     elif escolha == "5":
@@ -123,6 +127,6 @@ while True:
 
     elif escolha == "7":
         break
-    
+
 print("Menu Finalizado")
 
